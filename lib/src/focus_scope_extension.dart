@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A class that provides access to the `FocusScope` of the current `BuildContext`.
 class FocusScopeM {

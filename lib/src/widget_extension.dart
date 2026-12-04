@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Extension on [Widget] to provide quick access to common properties.
 extension WidgetExtension on Widget? {

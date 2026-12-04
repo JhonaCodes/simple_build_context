@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Extension on [BuildContext] to provide quick access to [Form] properties.
 extension FormExtension on BuildContext {

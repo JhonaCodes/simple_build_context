@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_build_context/simple_build_context.dart';
 
 // The main entry point for the example application.
@@ -82,9 +82,7 @@ class PageTwo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Page Two'),
-      ),
+      appBar: AppBar(title: const Text('Page Two')),
       body: Center(
         // Use the context to pop the current route and go back.
         child: ElevatedButton(
@@ -106,9 +104,7 @@ class FullExamplePage extends StatelessWidget {
     final formKey = GlobalKey<FormState>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Full Examples'),
-      ),
+      appBar: AppBar(title: const Text('Full Examples')),
       body: SingleChildScrollView(
         // Use context to get padding based on screen size.
         padding: context.allPadding,
@@ -124,7 +120,8 @@ class FullExamplePage extends StatelessWidget {
               Text('Is this a phone? ${context.isPhone}'),
               Text('Screen Width: ${context.screenWidth.toStringAsFixed(2)}'),
               Text(
-                  'Orientation: ${context.isPortrait ? 'Portrait' : 'Landscape'}'),
+                'Orientation: ${context.isPortrait ? 'Portrait' : 'Landscape'}',
+              ),
               const SizedBox(height: 20),
 
               // --- Theme Extensions ---
@@ -133,13 +130,11 @@ class FullExamplePage extends StatelessWidget {
               Text(
                 'This text uses the primary color.',
                 // Access colors directly from the context's theme.
-                style: context.textTheme.bodyLarge
-                    ?.copyWith(color: context.primaryColor),
+                style: context.textTheme.bodyLarge?.copyWith(
+                  color: context.primaryColor,
+                ),
               ),
-              Text(
-                'This is a headline style.',
-                style: context.headline6,
-              ),
+              Text('This is a headline style.', style: context.headline6),
               const SizedBox(height: 20),
 
               // --- Form & FocusScope Extensions ---

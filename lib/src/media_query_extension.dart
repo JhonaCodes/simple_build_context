@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Extension on [BuildContext] to provide quick access to [MediaQuery] properties.
 extension MediaQueryExtension on BuildContext {

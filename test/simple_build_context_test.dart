@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:simple_build_context/simple_build_context.dart';
 
@@ -78,19 +78,13 @@ void main() {
 
     test('when applies builder function when condition is true', () {
       Widget? widget = const Text('Original');
-      final newWidget = widget.when(
-        true,
-        (w) => const Text('Modified'),
-      );
+      final newWidget = widget.when(true, (w) => const Text('Modified'));
       expect((newWidget as Text).data, 'Modified');
     });
 
     test('when does not apply builder function when condition is false', () {
       Widget? widget = const Text('Original');
-      final newWidget = widget.when(
-        false,
-        (w) => const Text('Modified'),
-      );
+      final newWidget = widget.when(false, (w) => const Text('Modified'));
       expect((newWidget as Text).data, 'Original');
     });
   });
@@ -115,8 +109,10 @@ void main() {
 
     testWidgets('MediaQuery extensions return correct data', (tester) async {
       // Set a portrait orientation for the test.
-      tester.view.physicalSize =
-          const Size(1080, 1920); // Typical phone portrait resolution
+      tester.view.physicalSize = const Size(
+        1080,
+        1920,
+      ); // Typical phone portrait resolution
       tester.view.devicePixelRatio = 1.0;
 
       await tester.pumpWidget(
@@ -141,16 +137,16 @@ void main() {
     testWidgets('Navigator extensions can be called', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          routes: {
-            '/test': (_) => const Scaffold(),
-          },
+          routes: {'/test': (_) => const Scaffold()},
           home: Builder(
             builder: (context) {
               return ElevatedButton(
                 onPressed: () {
                   // Verify that navigator extensions do not throw exceptions.
                   expect(
-                      () => context.navigateToNamed('/test'), returnsNormally);
+                    () => context.navigateToNamed('/test'),
+                    returnsNormally,
+                  );
                 },
                 child: const Text('Push'),
               );

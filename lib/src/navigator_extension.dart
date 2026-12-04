@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Extension on [BuildContext] to provide quick access to [Navigator] methods.
 extension NavigatorExtension on BuildContext {
